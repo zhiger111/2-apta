@@ -1,0 +1,6 @@
+@model Order
+@{ViewData["Title"]="Заказ оформлен";}
+<div class="success"><h1>Заказ №@Model.Id оформлен!</h1><p>Спасибо за покупку. Статус: @Model.Status</p><a class="btn" asp-action="MyOrders">Мои заказы</a><a class="outlinebtn" asp-controller="Products" asp-action="Index">В каталог</a></div>
+
+@section Scripts
+{<script>const purchased=@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Items.Select(i=>new {id=i.ProductId,quantity=i.Quantity})));const key='mechta-cart';const cart=JSON.parse(localStorage.getItem(key)||'[]');for(const item of purchased){const line=cart.find(x=>x.id===item.id);if(line){line.quantity-=item.quantity;if(line.quantity<=0)cart.splice(cart.indexOf(line),1)}}localStorage.setItem(key,JSON.stringify(cart));sessionStorage.removeItem('mechta-checkout-items');</script>}

@@ -1,0 +1,3 @@
+@model RegisterVm
+@{ViewData["Title"]="Регистрация";}
+<form method="post" class="authform"><h1>Регистрация</h1><div asp-validation-summary="ModelOnly" class="error"></div><label>Имя и фамилия</label><input asp-for="FullName"/><span asp-validation-for="FullName" class="error"></span><label>Email</label><input asp-for="Email" type="email"/><span asp-validation-for="Email" class="error"></span><label>Пароль (минимум 8 символов)</label><input asp-for="Password" type="password"/><span asp-validation-for="Password" class="error"></span><button class="btn">Создать аккаунт</button><p>Уже есть аккаунт? <a asp-action="Login">Войти</a></p></form>

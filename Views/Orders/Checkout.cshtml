@@ -1,0 +1,6 @@
+@model CheckoutVm
+@{ViewData["Title"]="Оформление заказа";}
+<form method="post" class="authform wide"><h1>Оформление заказа</h1><div asp-validation-summary="ModelOnly" class="error"></div><input asp-for="CustomerName" placeholder="Имя получателя"/><span asp-validation-for="CustomerName" class="error"></span><input asp-for="Phone" placeholder="Телефон"/><input asp-for="City" placeholder="Город"/><input asp-for="Address" placeholder="Адрес доставки"/><input asp-for="ItemsJson" type="hidden" id="itemsJson"/><p class="muted">Состав корзины и наличие будут проверены сервером.</p><button class="btn">Подтвердить заказ</button></form>
+
+@section Scripts
+{<script>const cart=JSON.parse(localStorage.getItem('mechta-cart')||'[]');const selected=cart.filter(x=>x.selected!==false);document.getElementById('itemsJson').value=JSON.stringify(selected.map(x=>({productId:x.id,quantity:x.quantity})));document.querySelector('form').addEventListener('submit',()=>sessionStorage.setItem('mechta-checkout-items',JSON.stringify(selected.map(x=>({id:x.id,quantity:x.quantity})))));</script>}

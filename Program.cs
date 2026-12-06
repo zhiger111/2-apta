@@ -1,0 +1,11 @@
+using MechtaStore.Services;
+var builder=WebApplication.CreateBuilder(args);
+builder.Services.AddControllersWithViews();
+builder.Services.AddSingleton<StoreService>();
+builder.Services.AddAuthentication("MechtaCookie").AddCookie("MechtaCookie",o=>{o.LoginPath="/Account/Login";o.AccessDeniedPath="/";o.Cookie.Name="Mechta.Auth";o.ExpireTimeSpan=TimeSpan.FromDays(7);o.SlidingExpiration=true;});
+builder.Services.AddAuthorization();
+var app=builder.Build();
+if(!app.Environment.IsDevelopment())app.UseExceptionHandler("/Home/Error");
+app.UseStaticFiles();app.UseRouting();app.UseAuthentication();app.UseAuthorization();
+app.MapControllerRoute(name:"default",pattern:"{controller=Home}/{action=Index}/{id?}");
+app.Run();

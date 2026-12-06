@@ -1,0 +1,3 @@
+@model IEnumerable<Order>
+@{ViewData["Title"]="Мои заказы";}
+<h1>Мои заказы</h1>@if(!Model.Any()){<p class="muted">Заказов пока нет.</p>}@foreach(var o in Model){<article class="order"><div class="orderhead"><b>Заказ №@o.Id</b><span class="pill">@o.Status</span></div><small>@o.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm") · @o.City, @o.Address</small><ul>@foreach(var i in o.Items){<li>@i.Product.Name × @i.Quantity — @((i.UnitPrice*i.Quantity).ToString("N0")) ₸</li>}</ul><b class="right">Итого: @o.TotalAmount.ToString("N0") ₸</b></article>}

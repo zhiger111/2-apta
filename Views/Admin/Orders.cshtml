@@ -1,0 +1,3 @@
+@model IEnumerable<Order>
+@{ViewData["Title"]="Управление заказами";}
+<h1>Заказы</h1>@foreach(var o in Model){<article class="order"><div class="orderhead"><b>Заказ №@o.Id · @o.TotalAmount.ToString("N0") ₸</b><form method="post" asp-action="Status"><input type="hidden" name="id" value="@o.Id"/><select name="status" onchange="this.form.submit()">@foreach(var s in OrderStatuses.All){<option selected="@(o.Status==s)" value="@s">@s</option>}</select></form></div><p>@o.CustomerName · @o.Phone · @o.User.Email</p><small>@o.City, @o.Address · @o.CreatedAt.ToLocalTime().ToString("g")</small><ul>@foreach(var i in o.Items){<li>@i.Product.Name × @i.Quantity</li>}</ul></article>}

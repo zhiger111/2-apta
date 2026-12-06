@@ -1,0 +1,5 @@
+@model IEnumerable<Product>
+@{ViewData["Title"]="Техника вашей мечты";var cats=ViewBag.Categories as List<Category>??new();}
+<section class="hero"><div><h1>Техника вашей мечты</h1><p>Смартфоны, ноутбуки, телевизоры и бытовая техника по выгодным ценам.</p><a class="whitebtn" asp-controller="Products" asp-action="Index">Перейти в каталог</a></div></section>
+<section><div class="sectionhead"><h2>Категории</h2><a asp-controller="Products" asp-action="Index">Все категории →</a></div><div class="categorygrid">@foreach(var c in cats){<a class="category" asp-controller="Products" asp-action="Index" asp-route-categoryId="@c.Id">@c.Name <span>→</span></a>}</div></section>
+<section><div class="sectionhead"><h2>Новинки</h2><a asp-controller="Products" asp-action="Index">Смотреть все →</a></div><div class="products">@foreach(var p in Model){<partial name="_ProductCard" model="p"/>}</div>@if(!Model.Any()){<p class="muted">Товаров пока нет.</p>}</section>

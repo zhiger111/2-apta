@@ -1,0 +1,3 @@
+@model IEnumerable<Product>
+@{ViewData["Title"]="Каталог";var cats=ViewBag.Categories as List<Category>??new();int? selected=ViewBag.CategoryId;string search=ViewBag.Search??"";}
+<div class="cataloglayout"><aside class="sidebar"><b>Категории</b><a class="@(selected==null?"selected":"")" asp-action="Index">Все товары</a>@foreach(var c in cats){<a class="@(selected==c.Id?"selected":"")" asp-action="Index" asp-route-categoryId="@c.Id" asp-route-search="@search">@c.Name</a>}</aside><section><h1>Каталог</h1>@if(!string.IsNullOrWhiteSpace(search)){<p class="muted">Результаты по запросу: «@search»</p>}<div class="products">@foreach(var p in Model){<partial name="_ProductCard" model="p"/>}</div>@if(!Model.Any()){<p class="muted">Ничего не найдено.</p>}</section></div>

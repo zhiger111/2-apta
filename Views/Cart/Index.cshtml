@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Корзина";
+}
+
+<h1>Корзина</h1>
+<div id="cartItems" class="cart-items"></div>
+<section id="cartSummary" class="cart-summary" hidden>
+    <span>Выбрано товаров: <b id="selectedCount">0</b></span>
+    <strong>Итого: <span id="cartTotal">0 ₸</span></strong>
+    <a id="cartCheckout" class="btn" href="/Orders/Checkout">Оформить выбранное</a>
+</section>
